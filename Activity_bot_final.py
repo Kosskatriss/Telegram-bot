@@ -7,6 +7,8 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 import json
 import random
+from aiohttp import web
+import os
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
@@ -158,8 +160,24 @@ async def start(message: Message):
     else:
         await message.answer("Привет.", reply_markup=admin_kb)
 
+async def handle(request):
+    return web.Response(text="Bot is running")
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get('/', handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    port = int(os.environ.get("PORT", 10000))
+    site = web.TCPSite(runner, '0.0.0.0', port)
+    await site.start()
+
 async def main():
-    print("Бот запущен")
+    print("Бот запущен!")
+    asyncio.create_task(start_web_server())
     await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
 
 asyncio.run(main())
