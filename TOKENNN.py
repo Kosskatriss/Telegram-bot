@@ -1,2 +1,4 @@
-TOKEN = "8862742302:AAFFchCzJ3qGOale5jj_cmrvS0XBQWS1aq4"
-admin = 5182175063
+import os 
+TOKEN = os.getenv("BOT_TOKEN", "ЗАГЛУШКА") 
+admin_str = os.getenv("ADMIN_ID", "0") 
+admin = int(admin_str) if admin_str.isdigit() else 0
