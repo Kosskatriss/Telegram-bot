@@ -55,18 +55,18 @@ class SendMessage(StatesGroup):
 @dp.message(F.text == "Добавить Активность",F.from_user.id == admin)
 async def add_activity(message: Message, state: FSMContext):
     await state.set_state(AddActivity.photo)
-    await message.answer("Быстро пришли совю никчемную мусоную картинку а иначе я удалю твой телеграмм аккаунт к чертям и тебе не жить")
+    await message.answer("Пришли картинку")
 
 @dp.message(F.text == "Сделать рассылку",F.from_user.id == admin)
 async def send_everyone_photo(message: Message, state: FSMContext):
     await state.set_state(SendMessage.photo)
-    await message.answer("Пришли фотографию для рассылки ну пожжалуйста")
+    await message.answer("Пришли фотографию для рассылки")
 
 @dp.message(SendMessage.photo, F.photo)
 async def send_everyone_photo1(message: Message, state: FSMContext):
     await state.update_data(photo=message.photo[-1].file_id)
     await state.set_state(SendMessage.caption)
-    await message.answer("жду подписи")
+    await message.answer("Жду подписи")
 
 @dp.message(SendMessage.caption, F.text)
 async def send_everyone_message(message: Message, state: FSMContext):
@@ -97,7 +97,7 @@ async def look_act(message: Message):
 async def add_photo(message: Message, state: FSMContext):
     await state.update_data(photo=message.photo[-1].file_id)
     await state.set_state(AddActivity.caption)
-    await message.answer("Ну а подпись ты отправлять не собираешься, бесполезный кусок мяса? Лучше ты отправишь ее прямо сейчас, а иначе тебе лучше не знать что будет")
+    await message.answer("")
 
 @dp.message(AddActivity.caption, F.text)
 async def add_caption(message: Message, state: FSMContext):
